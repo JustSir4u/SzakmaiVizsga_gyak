@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "Viragbolt",
+    "_postman_id": "2a91f3d8-2d4c-4d2a-93dc-16c9a4f6f79d",
+    "description": "Postman kollekció a Virágbolt backend összes elérhető végpontjához.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "aruId",
+      "value": "1"
+    },
+    {
+      "key": "kategoriaId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "App",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Alapoldal (EJS nézet)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aru",
+      "item": [
+        {
+          "name": "POST /aru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nev\": \"Rózsa\",\n  \"kategoriaId\": 1,\n  \"leiras\": \"Piros rózsa\",\n  \"keszlet\": 10,\n  \"ar\": 2500,\n  \"kepUrl\": \"https://example.com/rozsa.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/aru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aru"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /aru",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/aru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aru"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /aru/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/aru/{{aruId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aru",
+                "{{aruId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH /aru/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nev\": \"Fehér rózsa\",\n  \"leiras\": \"Frissített leírás\",\n  \"keszlet\": 15,\n  \"ar\": 3000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/aru/{{aruId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aru",
+                "{{aruId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /aru/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/aru/{{aruId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aru",
+                "{{aruId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kategoria",
+      "item": [
+        {
+          "name": "POST /kategoria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 10,\n  \"nev\": \"Csokor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/kategoria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kategoria"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /kategoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/kategoria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kategoria"
+              ]
+            },
+            "description": "Összes kategória lekérdezése adatbázisból."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /kategoria/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/kategoria/{{kategoriaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kategoria",
+                "{{kategoriaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH /kategoria/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nev\": \"Szobanövény\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/kategoria/{{kategoriaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kategoria",
+                "{{kategoriaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /kategoria/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/kategoria/{{kategoriaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kategoria",
+                "{{kategoriaId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

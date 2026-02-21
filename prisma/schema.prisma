@@ -14,3 +14,20 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model Kategoria {
+  id   Int    @id
+  nev  String
+  aruk Aru[]
+}
+
+model Aru {
+  id          Int        @id @default(autoincrement())
+  nev         String
+  kategoriaId Int?
+  leiras      String?
+  keszlet     Int?
+  ar          Int?
+  kepUrl      String?
+  kategoria   Kategoria? @relation(fields: [kategoriaId], references: [id])
+}
