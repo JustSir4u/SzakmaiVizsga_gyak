@@ -3,7 +3,7 @@ import { KategoriaService } from './kategoria.service';
 import { CreateKategoriaDto } from './dto/create-kategoria.dto';
 import { UpdateKategoriaDto } from './dto/update-kategoria.dto';
 
-@Controller('kategoria')
+@Controller('api/categories')
 export class KategoriaController {
   constructor(private readonly kategoriaService: KategoriaService) {}
 

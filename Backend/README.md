@@ -92,7 +92,7 @@ npm run start:prod
 
 Alap URL-ek:
 - `http://localhost:3000` (EJS nézet)
-- `http://localhost:3000/aru`
+- `http://localhost:3000/api/flowers`
 - `http://localhost:3000/kategoria`
 
 ## 6) API parancsok (példák)
@@ -138,19 +138,19 @@ curl -X DELETE http://localhost:3000/kategoria/11
 Összes áru:
 
 ```powershell
-curl http://localhost:3000/aru
+curl http://localhost:3000/api/flowers
 ```
 
 Áru lekérése ID alapján:
 
 ```powershell
-curl http://localhost:3000/aru/1
+curl http://localhost:3000/api/flowers/1
 ```
 
 Új áru:
 
 ```powershell
-curl -X POST http://localhost:3000/aru ^
+curl -X POST http://localhost:3000/api/flowers ^
   -H "Content-Type: application/json" ^
   -d "{\"nev\":\"Teszt csokor\",\"kategoriaId\":1,\"leiras\":\"Rovid leiras\",\"keszlet\":5,\"ar\":4990,\"kepUrl\":\"/images/teszt.jpg\"}"
 ```
@@ -158,7 +158,7 @@ curl -X POST http://localhost:3000/aru ^
 Áru módosítása:
 
 ```powershell
-curl -X PATCH http://localhost:3000/aru/1 ^
+curl -X PATCH http://localhost:3000/api/flowers/1 ^
   -H "Content-Type: application/json" ^
   -d "{\"ar\":11990,\"keszlet\":10}"
 ```
@@ -166,7 +166,7 @@ curl -X PATCH http://localhost:3000/aru/1 ^
 Áru törlése:
 
 ```powershell
-curl -X DELETE http://localhost:3000/aru/1
+curl -X DELETE http://localhost:3000/api/flowers/1
 ```
 
 ## 7) Fejlesztői parancsok
